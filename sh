@@ -1,7 +1,4 @@
-#!/usr/bin/env bash
-set -e
 
-B=src/main/java/dev/orimind/kinetic
 R=src/main/resources
 A=$R/assets/kineticfirstperson
 mkdir -p $B/config $B/physics $B/anim $B/render $B/mixin $B/gui/widget $A/kinetic_animations
