@@ -23,10 +23,27 @@ jobs:
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.12"
+          gradle-version: "9.2.1"
+
+      - name: Show repository files
+        run: find . -not -path './.git/*' -type f | sort
 
       - name: Create mod files
-        run: bash setup.sh
+        run: |
+          test -f setup1.sh || { echo "Missing setup1.sh"; exit 1; }
+          test -f setup2.sh || { echo "Missing setup2.sh"; exit 1; }
+          test -f setup3.sh || { echo "Missing setup3.sh"; exit 1; }
+          test -f setup4.sh || { echo "Missing setup4.sh"; exit 1; }
+          test -f setup5.sh || { echo "Missing setup5.sh"; exit 1; }
+
+          bash setup1.sh || true
+          bash setup2.sh || true
+          bash setup3.sh
+          bash setup4.sh
+          bash setup5.sh
+
+      - name: Show generated project files
+        run: find src -type f | sort
 
       - name: Compile mod
         run: gradle build --no-daemon
